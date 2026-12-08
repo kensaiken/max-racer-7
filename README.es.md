@@ -12,20 +12,22 @@ hecho por recompilación estática del ejecutable con un runtime C/C++ propio
 emulador: el código del juego se traduce a código nativo x86-64 y el render
 va por DirectX 12.
 
-> **Versión v0.0.7 — fase temprana de desarrollo (alfa).**
+> **Versión v0.0.8 — fase temprana de desarrollo (alfa).**
 > Arranca, reproduce los vídeos y llega a menús y carreras, pero hay fallos
 > gráficos, de vídeo y de velocidad. Todavía no es jugable de principio a fin.
 
-## Novedades de la v0.0.7
+## Novedades de la v0.0.8
 
-- **Nuevo: menú de opciones** (F1, Esc o L3+R3 en el mando): modo de pantalla,
-  tamaño de ventana (720p a 4K), sincronización vertical, filtrado anisótropo
-  hasta 16x y contador de FPS. Todo se aplica al momento y se guarda.
-- **Arreglado:** pantalla negra al empezar la carrera en algunas gráficas
-  NVIDIA (GTX 1080, RTX 4060 Ti...).
-- **Arreglado:** petardeo y chasquidos en la música de carrera.
-- Esc ya no cierra el juego: abre el menú (Salir está en Sistema).
-- Con G-SYNC/FreeSync: desactiva la sincronización vertical en el menú.
+- **Arreglado:** ya se ven las llamas del nitro, el humo de derrape, el confeti
+  y otras partículas.
+- **Arreglado:** cuelgue en el logo del arranque; ahora es muy raro.
+- **Arreglado:** escena roja al conseguir un coche nuevo.
+- **Arreglado:** chasquidos que quedaban en la música de carrera.
+- **Corregido (falta confirmarlo):** faros que se veían a través del asfalto
+  en las repeticiones.
+- **Nuevo:** resolución interna 2x/3x (F1 > Gráficos; se aplica al reiniciar).
+- **Menos tirones:** desde la segunda partida no hay parones la primera vez que
+  aparece algo (nitro, circuito nuevo...).
 
 Historial completo: [Releases](https://github.com/kensaiken/max-racer-7/releases)
 o `CAMBIOS.txt` dentro del zip.
@@ -50,13 +52,13 @@ Descarga el zip de la última versión en
 Guía completa: [INSTALACION.md](INSTALACION.md). Resumen:
 
 1. Instala el [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-2. Descomprime `MaxRacer7-v0.0.7.zip` en una carpeta.
+2. Descomprime `MaxRacer7-v0.0.8.zip` en una carpeta.
 3. Copia el **EBOOT.elf descifrado** de tu disco a `game\EBOOT.elf`
    (con RPCS3: *Utilities → Decrypt PS3 Binaries* sobre `PS3_GAME\USRDIR\EBOOT.BIN`).
 4. Ejecuta `Iniciar.bat` e indica tu ISO o la carpeta del disco:
    `Iniciar.bat -Disco "D:\Juegos\RR7.iso"`
 
-## Estado (v0.0.7)
+## Estado (v0.0.8)
 
 | Área | Estado |
 |---|---|
@@ -65,11 +67,12 @@ Guía completa: [INSTALACION.md](INSTALACION.md). Resumen:
 | Vídeos (MPEG-2 vía FFmpeg) | OK, con algún fallo ocasional |
 | Menús y HUD | OK |
 | Carreras en 3D | Funcionan, con fallos gráficos |
-| Velocidad | ~60 fps en casi toda la carrera, ~46 en los tramos más pesados |
-| Efectos de partículas (humo, chispas, llamas del nitro) | Aún no se dibujan |
+| Velocidad | ~60 fps estables en carrera |
+| Efectos de partículas (humo, chispas, llamas del nitro) | OK |
+| Pantallas de vídeo del circuito | Se quedan congeladas |
 | Audio (música, efectos, voces) | OK |
-| Opciones | Menú F1 (pantalla, vsync, anisótropo, FPS); F11 o Alt+Enter = pantalla completa |
-| Arranque | Algún cuelgue raro en el logo (cierra y vuelve a abrir) |
+| Opciones | Menú F1 (pantalla, vsync, anisótropo, FPS, resolución 2x/3x); F11 o Alt+Enter = pantalla completa |
+| Arranque | OK (cuelgue en el logo muy raro: cierra y vuelve a abrir) |
 
 Para grabar con OBS usa **Captura de ventana**.
 

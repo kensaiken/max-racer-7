@@ -12,21 +12,21 @@ statically recompiling the game's executable on top of a custom C/C++ runtime
 emulator: the game code is translated to native x86-64 code and rendering goes
 through DirectX 12.
 
-> **Version v0.0.7 — early development stage (alpha).**
+> **Version v0.0.8 — early development stage (alpha).**
 > It boots, plays the videos and reaches the menus and races, but there are
 > graphical, video and performance issues. It is not yet playable from start
 > to finish.
 
-## What's new in v0.0.7
+## What's new in v0.0.8
 
-- **New: options menu** (F1, Esc or L3+R3 on the pad): display mode, window
-  size (720p to 4K), vsync, anisotropic filtering up to 16x and an FPS
-  counter. Changes apply at once and are saved.
-- **Fixed:** black screen when the race starts on some NVIDIA cards
-  (GTX 1080, RTX 4060 Ti...).
-- **Fixed:** crackling and pops in the race music.
-- Esc no longer quits: it opens the menu (Quit is under System).
-- With G-SYNC/FreeSync: turn vsync off in the menu.
+- **Fixed:** nitro flames, drift smoke, confetti and other particles now show.
+- **Fixed:** boot logo hang; it is now very rare.
+- **Fixed:** red screen when you get a new car.
+- **Fixed:** remaining crackles in the race music.
+- **Fixed (to be confirmed):** headlights showing through the road in replays.
+- **New:** internal resolution 2x/3x (F1 > Graphics; applies on restart).
+- **Fewer hitches:** from the second session on, no stalls the first time
+  something appears (nitro, a new track...).
 
 Full changelog: [Releases](https://github.com/kensaiken/max-racer-7/releases)
 or `CAMBIOS.txt` inside the zip.
@@ -51,13 +51,13 @@ Get the latest zip from
 Full guide: [INSTALL.md](INSTALL.md). Quick version:
 
 1. Install the [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-2. Extract `MaxRacer7-v0.0.7.zip` to a folder.
+2. Extract `MaxRacer7-v0.0.8.zip` to a folder.
 3. Copy the **decrypted EBOOT.elf** from your disc to `game\EBOOT.elf`
    (with RPCS3: *Utilities → Decrypt PS3 Binaries* on `PS3_GAME\USRDIR\EBOOT.BIN`).
 4. Run `Iniciar.bat` and point it at your ISO or disc folder:
    `Iniciar.bat -Disco "D:\Games\RR7.iso"`
 
-## Status (v0.0.7)
+## Status (v0.0.8)
 
 | Area | Status |
 |---|---|
@@ -66,11 +66,12 @@ Full guide: [INSTALL.md](INSTALL.md). Quick version:
 | Videos (MPEG-2 via FFmpeg) | OK, occasional glitches |
 | Menus and HUD | OK |
 | 3D races | Working, with graphical glitches |
-| Performance | ~60 fps in most of the race, ~46 in the heaviest stretches |
-| Particle effects (smoke, sparks, nitro flames) | Not rendered yet |
+| Performance | Steady ~60 fps in races |
+| Particle effects (smoke, sparks, nitro flames) | OK |
+| Trackside video screens | Stay frozen |
 | Audio (music, effects, voices) | OK |
-| Options | F1 menu (display, vsync, anisotropic, FPS); F11 or Alt+Enter = fullscreen |
-| Boot | Rare hang on the logo (close and reopen) |
+| Options | F1 menu (display, vsync, anisotropic, FPS, 2x/3x resolution); F11 or Alt+Enter = fullscreen |
+| Boot | OK (logo hang very rare: close and reopen) |
 
 To record with OBS, use **Window Capture**.
 
