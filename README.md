@@ -10,26 +10,34 @@ A native PC (Windows) port of the PS3 racing game **Ridge Racer 7**, built by
 statically recompiling the game's executable on top of a custom C/C++ runtime
 (based on [ps3recomp](https://github.com/sp00nznet/ps3recomp)). It is not an
 emulator: the game code is translated to native x86-64 code and rendering goes
-through DirectX 12.
+through DirectX 12 (or Vulkan, experimental).
 
-> **Version v0.0.8 — early development stage (alpha).**
-> It boots, plays the videos and reaches the menus and races, but there are
-> graphical, video and performance issues. It is not yet playable from start
-> to finish.
+> **Version v0.1.0 — alpha.**
+> It installs with a few clicks and runs menus and races at a steady 60 fps,
+> but some bugs remain and it has not been verified from start to finish.
 
-## What's new in v0.0.8
+## What's new in v0.1.0
 
-- **Fixed:** nitro flames, drift smoke, confetti and other particles now show.
-- **Fixed:** boot logo hang; it is now very rare.
-- **Fixed:** red screen when you get a new car.
-- **Fixed:** remaining crackles in the race music.
-- **Fixed (to be confirmed):** headlights showing through the road in replays.
-- **New:** internal resolution 2x/3x (F1 > Graphics; applies on restart).
-- **Fewer hitches:** from the second session on, no stalls the first time
-  something appears (nitro, a new track...).
+- **New installer and launcher.** You only need your own copy of the game (ISO
+  or folder). RPCS3, `EBOOT.elf` and Visual C++ are no longer needed.
+- **Updates from the launcher**, which also imports your old saves.
+- **Your own music:** up to 20 songs (MP3, M4A, WMA, WAV, FLAC) on Disc 2 of
+  the in-game song list.
+- **Game language selector** (F1 > System): English, French, German, Italian and
+  Spanish, texts and voices. The F1 menu is now also in English.
+- **Frame generation** (60 to 120 fps): AMD FSR 3 on any card, or NVIDIA DLSS on
+  RTX 40/50. *Experimental.*
+- **Vulkan** and **NVIDIA DLSS (DLAA)**. *Experimental.*
+- **Sharper image:** SMAA, sharpening, AMD FSR 1 upscaling, colour enhancement.
+- **Everything unlocked** (optional), on a separate save.
+- **Redesigned F1 menu**, in 4 tabs.
+- **Fixed:** voices and music breaking up after several minutes of play.
+- **Fixed:** the hang on the boot logo (0 of 30 boots in testing), the stall on
+  the first nitro of each race, "Delete data" freezing the game, and objects
+  missing in very busy scenes.
+- About 5 seconds less loading per race.
 
-Full changelog: [Releases](https://github.com/kensaiken/max-racer-7/releases)
-or `CAMBIOS.txt` inside the zip.
+Full changelog: [Releases](https://github.com/kensaiken/max-racer-7/releases).
 
 ## ❤️ Support the project
 
@@ -38,65 +46,70 @@ it on Patreon:
 
 **👉 [patreon.com/cw/ilesraider](https://www.patreon.com/cw/ilesraider/membership)**
 
-## Download
+## Author and official download
 
-Get the latest zip from
-[Releases](https://github.com/kensaiken/max-racer-7/releases).
+**Max Racer 7 — by ilesraider.** The only official download is this repository:
+[github.com/kensaiken/max-racer-7/releases](https://github.com/kensaiken/max-racer-7/releases).
+It is free. A copy from anywhere else may have been modified or passed off as
+someone else's work.
 
-**The package does not include the game.** You need your own original copy
-(European disc **BCES00009**).
+Every release is **digitally signed by ilesraider** (ECDSA P-256). The
+installer, the launcher and the game check that signature and show "Official
+copy, signed by ilesraider", or a warning if the files were modified. The
+launcher also refuses updates without a valid signature.
+
+To check by hand, compare this with the release's `SHA256SUMS.txt`:
+`certutil -hashfile MaxRacer7_Instalador_v0.1.0.exe SHA256`
 
 ## Installation
 
-Full guide: [INSTALL.md](INSTALL.md). Quick version:
+1. Download `MaxRacer7_Instalador_v0.1.0.exe` from
+   [Releases](https://github.com/kensaiken/max-racer-7/releases).
+2. Open it and choose your copy of the game (ISO or folder).
+3. Press **INSTALL**, then **PLAY**.
 
-1. Install the [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-2. Extract `MaxRacer7-v0.0.8.zip` to a folder.
-3. Copy the **decrypted EBOOT.elf** from your disc to `game\EBOOT.elf`
-   (with RPCS3: *Utilities → Decrypt PS3 Binaries* on `PS3_GAME\USRDIR\EBOOT.BIN`).
-4. Run `Iniciar.bat` and point it at your ISO or disc folder:
-   `Iniciar.bat -Disco "D:\Games\RR7.iso"`
+**The game is not included.** You need your own original copy (European disc
+**BCES00009**), decrypted. Full guide: [INSTALL.md](INSTALL.md).
 
-## Status (v0.0.8)
+## Status (v0.1.0)
 
 | Area | Status |
 |---|---|
-| Game code execution (PPU + SPU) | OK |
-| Loading and streaming data from disc | OK |
-| Videos (MPEG-2 via FFmpeg) | OK, occasional glitches |
+| Installer, launcher and updates | OK |
 | Menus and HUD | OK |
-| 3D races | Working, with graphical glitches |
-| Performance | Steady ~60 fps in races |
-| Particle effects (smoke, sparks, nitro flames) | OK |
-| Trackside video screens | Stay frozen |
+| 3D races | Working, with some graphical glitches |
+| Performance | Steady 60 fps (up to 120 with frame generation) |
 | Audio (music, effects, voices) | OK |
-| Options | F1 menu (display, vsync, anisotropic, FPS, 2x/3x resolution); F11 or Alt+Enter = fullscreen |
-| Boot | OK (logo hang very rare: close and reopen) |
+| Your own music | OK |
+| Videos | OK, occasional glitches |
+| Trackside video screens | May freeze |
+| Vulkan, DLSS, frame generation | Experimental |
 
 To record with OBS, use **Window Capture**.
 
 ## Requirements
 
-- Windows 10/11 64-bit
+- Windows 10/11 64-bit, 8.4 GB free
 - DirectX 12 capable GPU
 - XInput controller recommended (keyboard works too, see [INSTALL.md](INSTALL.md#controls))
+- Frame generation: 120 Hz or faster monitor
 
 ## Reporting bugs
 
 Open an [issue](https://github.com/kensaiken/max-racer-7/issues) with a
-description, your GPU and the `log_err.txt` file created next to the
-executable.
+description, your GPU and the `juego\informe_error.txt` file (or
+`juego\log_err.txt`) from the installation folder.
 
 ## Technical documents (Spanish)
 
-- `INFORME_FASE4A.md` — full technical log.
+- `INFORME_FASE4A.md` — technical log of the first bring-up (November).
 - `ESTADO.md` — status and to-do.
 - `INFORME_FASE1.md`, `PLAN_FASE2.md`, `FORMATOS.md`, `COMPILACION.md`, `DEPURACION.md`, `LEGAL.md`.
 
 ## Legal notice
 
 Unofficial project, not affiliated with Bandai Namco or Sony. Neither this
-repository nor the downloads include the original EBOOT, game data, textures,
-music, videos, keys or firmware: all of that comes from the user's own copy.
+repository nor the downloads include the game's executable, data, textures,
+music, videos or firmware: all of that comes from the user's own copy.
 "Ridge Racer" is a trademark of Bandai Namco; "PlayStation" is a trademark of
 Sony Interactive Entertainment. More details in [LEGAL.md](LEGAL.md) (Spanish).

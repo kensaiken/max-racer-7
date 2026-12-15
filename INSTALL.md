@@ -1,65 +1,64 @@
-# Installing Max Racer 7 (v0.0.5)
+# Installing Max Racer 7 (v0.1.0)
 
 🇬🇧 **English** · 🇪🇸 [Español](INSTALACION.md)
 
-> Alpha build in an early development stage. Expect bugs.
-
 ## 1. Requirements
 
-- Windows 10 or 11, 64-bit.
+- Windows 10 or 11, 64-bit, and 8.4 GB of free space.
 - A graphics card with DirectX 12.
-- [Microsoft Visual C++ Redistributable 2015-2022 x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-- Your own original copy of Ridge Racer 7 for PS3, **European version BCES00009**.
+- Your own original copy of Ridge Racer 7 for PS3, **European version
+  BCES00009**, as a decrypted ISO or a folder containing `PS3_GAME`.
 
-## 2. Download
+Nothing else: RPCS3, `EBOOT.elf` and Visual C++ are no longer needed.
 
-1. Go to [Releases](https://github.com/kensaiken/max-racer-7/releases) and download `MaxRacer7-v0.0.5.zip`.
-2. Extract it to a regular folder, for example `C:\Games\MaxRacer7`
-   (avoid `Program Files`).
+## 2. Install
 
-## 3. Prepare the game disc
+1. Download `MaxRacer7_Instalador_v0.1.0.exe` from
+   [Releases](https://github.com/kensaiken/max-racer-7/releases).
+2. Open it. If Windows shows "Windows protected your PC", press *More info →
+   Run anyway*: the program has no paid Microsoft certificate. Check that the
+   window then says **"Official copy, signed by ilesraider"**.
+3. Choose your ISO or folder, or drop it on the window. The installer checks
+   that it is the right version.
+4. Choose where to install and press **INSTALL**.
 
-Either of these works:
+The game data is copied from your disc, so the ISO is not needed to play.
 
-- An **ISO** of your disc (for example `RR7.iso`). The launcher mounts it for you.
-- A **folder** with the disc contents. It must contain
-  `PS3_GAME\USRDIR\RR7.DAT`.
+## 3. The launcher
 
-## 4. Get the decrypted EBOOT.elf
+Open **Ridge Racer 7** from the desktop shortcut.
 
-The port needs the game's executable in decrypted form. It comes from **your**
-disc; it is not distributed here.
+| Button | What it does |
+|---|---|
+| PLAY | Starts the game |
+| Check for updates | Downloads and installs the latest version; saves, settings and music are kept |
+| My music | Opens the folder for your songs |
+| Import saves | Brings saves and settings from an older version |
+| Open folder | Opens the installation folder |
+| Repair | Restores damaged or modified files |
+| Uninstall | Removes the game; asks whether to keep your saves |
 
-With [RPCS3](https://rpcs3.net) (only needed for this step, not to play):
+### Coming from v0.0.8 or older
 
-1. Install RPCS3 and the official PS3 firmware following its guide.
-2. Menu **Utilities → Decrypt PS3 Binaries**.
-3. Select `PS3_GAME\USRDIR\EBOOT.BIN` from your disc.
-4. RPCS3 creates `EBOOT.elf` in the same folder.
-5. Copy it into the port folder: `MaxRacer7\game\EBOOT.elf`.
+Install v0.1.0, press **Import saves** and choose your old folder (the one with
+`MaxRacer7.exe`). Once you have checked your saves, you can delete it.
 
-The launcher checks the file's SHA-256 hash. The supported version is:
+## 4. Your own music
 
-```
-5faa5af92202c4054fd095029a0a06b15fb303e53dd8e2e11288fb726a4b03d5
-```
+1. Press **My music** and copy up to 20 songs there (MP3, M4A, AAC, WMA, WAV or FLAC).
+2. Start the game. When choosing the music for a race, switch to **Disc 2**.
 
-If it does not match, it is most likely a different region or the file is
-still encrypted (SELF).
+The folder is read when the game starts: restart it after adding songs.
 
-## 5. Play
+## 5. Options
 
-Double-click `Iniciar.bat`. If it cannot find the disc by itself, run it from
-a console and pass the location with `-Disco`:
+Press **F1**, or **L3 + R3** on the controller. Options marked *RESTART*
+apply after restarting the game (Advanced > Restart the game).
 
-```bat
-Iniciar.bat -Disco "D:\Games\RR7.iso"
-Iniciar.bat -Disco "D:\Games\BCES00009"
-Iniciar.bat -Disco G
-```
+**Language:** System > Game language: English, French, German, Italian or
+Spanish, texts and voices. By default it follows Windows.
 
-The path is saved in `config.txt` for next time. The launcher's messages are
-in Spanish for now.
+Frame generation needs DirectX 12; DLSS anti-aliasing needs Vulkan, so they cannot be combined.
 
 ### Controls
 
@@ -82,12 +81,12 @@ XInput (Xbox) controller recommended. Keyboard:
 
 | Symptom | Fix |
 |---|---|
-| `VCRUNTIME140.dll` missing | Install the Visual C++ Redistributable x64. |
-| "No encuentro el disco del juego" (disc not found) | Pass your ISO or folder with `-Disco`. |
-| EBOOT.elf mismatch warning | Use the European version BCES00009 and decrypt it with RPCS3. |
-| Black screen or crash | Open an [issue](https://github.com/kensaiken/max-racer-7/issues) with `log_err.txt`. |
-| Slow motion | Known in v0.0.5; performance work is in progress. |
-| Hangs on the boot logo | Rare; close the game and open it again. |
+| "The European version, BCES00009, is needed" | Your copy is from another region; it is not supported. |
+| "Encrypted ISO" | Use a decrypted ISO, or the disc folder. |
+| "Modified or unofficial copy" | Download it again from [Releases](https://github.com/kensaiken/max-racer-7/releases). |
+| `MaxRacer7.exe` says the game is not installed | That file is only the program: open the installer. |
+| Disc 2 is greyed out | The music folder was empty when the game started. Add songs and restart. |
+| Black screen or crash | Open an [issue](https://github.com/kensaiken/max-racer-7/issues) with `juego\informe_error.txt` or `juego\log_err.txt`, and your GPU model. |
 | Black window in OBS | Use **Window Capture** instead of Game Capture. |
 
 ## Support the project

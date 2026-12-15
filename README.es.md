@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/banner.webp" alt="Max Racer 7 - Native Port" width="100%">
 </p>
 
@@ -10,27 +10,34 @@ Port nativo a PC (Windows) del juego de carreras de PS3 **Ridge Racer 7**,
 hecho por recompilación estática del ejecutable con un runtime C/C++ propio
 (basado en [ps3recomp](https://github.com/sp00nznet/ps3recomp)). No es un
 emulador: el código del juego se traduce a código nativo x86-64 y el render
-va por DirectX 12.
+va por DirectX 12 (o Vulkan, en pruebas).
 
-> **Versión v0.0.8 — fase temprana de desarrollo (alfa).**
-> Arranca, reproduce los vídeos y llega a menús y carreras, pero hay fallos
-> gráficos, de vídeo y de velocidad. Todavía no es jugable de principio a fin.
+> **Versión v0.1.0 — alfa.**
+> Se instala con unos clics y va a 60 fps estables en menús y carreras, pero
+> quedan fallos y no se ha comprobado de principio a fin.
 
-## Novedades de la v0.0.8
+## Novedades de la v0.1.0
 
-- **Arreglado:** ya se ven las llamas del nitro, el humo de derrape, el confeti
-  y otras partículas.
-- **Arreglado:** cuelgue en el logo del arranque; ahora es muy raro.
-- **Arreglado:** escena roja al conseguir un coche nuevo.
-- **Arreglado:** chasquidos que quedaban en la música de carrera.
-- **Corregido (falta confirmarlo):** faros que se veían a través del asfalto
-  en las repeticiones.
-- **Nuevo:** resolución interna 2x/3x (F1 > Gráficos; se aplica al reiniciar).
-- **Menos tirones:** desde la segunda partida no hay parones la primera vez que
-  aparece algo (nitro, circuito nuevo...).
+- **Instalador y launcher nuevos.** Solo hace falta tu copia del juego (ISO o
+  carpeta). Ya no se necesitan RPCS3, `EBOOT.elf` ni Visual C++.
+- **Actualizaciones desde el launcher**, que también importa tus partidas.
+- **Tu propia música:** hasta 20 canciones (MP3, M4A, WMA, WAV, FLAC) en el
+  Disco 2 del selector del juego.
+- **Selector de idioma** (F1 > Sistema): inglés, francés, alemán, italiano y
+  español, con textos y voces. El menú F1 también está ya en inglés.
+- **Generación de fotogramas** (de 60 a 120 fps): AMD FSR 3 en cualquier
+  tarjeta o NVIDIA DLSS en RTX 40/50. *En pruebas.*
+- **Vulkan** y **NVIDIA DLSS (DLAA)**. *En pruebas.*
+- **Imagen más nítida:** SMAA, nitidez, escalado AMD FSR 1 y realce de color.
+- **Todo desbloqueado** (opcional), en una partida aparte.
+- **Menú F1 rediseñado**, en 4 pestañas.
+- **Arreglado:** voces y música entrecortadas tras varios minutos de juego.
+- **Arreglado:** el cuelgue del logo (0 de 30 arranques en las pruebas), el
+  parón del primer nitro de cada carrera, "Borrar datos", que colgaba el juego,
+  y objetos que faltaban en escenas muy cargadas.
+- Unos 5 segundos menos de carga por carrera.
 
-Historial completo: [Releases](https://github.com/kensaiken/max-racer-7/releases)
-o `CAMBIOS.txt` dentro del zip.
+Historial completo: [Releases](https://github.com/kensaiken/max-racer-7/releases).
 
 ## ❤️ Apoya el proyecto
 
@@ -39,64 +46,70 @@ apoyarlo en Patreon:
 
 **👉 [patreon.com/cw/ilesraider](https://www.patreon.com/cw/ilesraider/membership)**
 
-## Descarga
+## Autor y descarga oficial
 
-Descarga el zip de la última versión en
-[Releases](https://github.com/kensaiken/max-racer-7/releases).
+**Max Racer 7 — por ilesraider.** La única descarga oficial es la de este
+repositorio: [github.com/kensaiken/max-racer-7/releases](https://github.com/kensaiken/max-racer-7/releases).
+Es gratis. Si lo has bajado de otro sitio, puede estar modificado o presentarse
+como obra de otra persona.
 
-**El paquete no incluye el juego.** Necesitas tu propia copia original
-(disco europeo **BCES00009**).
+Cada versión va **firmada digitalmente por ilesraider** (ECDSA P-256). El
+instalador, el launcher y el juego comprueban esa firma y muestran «Copia
+oficial, firmada por ilesraider», o un aviso si los archivos se han modificado.
+El launcher tampoco instala actualizaciones sin una firma válida.
+
+Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
+`certutil -hashfile MaxRacer7_Instalador_v0.1.0.exe SHA256`
 
 ## Instalación
 
-Guía completa: [INSTALACION.md](INSTALACION.md). Resumen:
+1. Descarga `MaxRacer7_Instalador_v0.1.0.exe` de
+   [Releases](https://github.com/kensaiken/max-racer-7/releases).
+2. Ábrelo y elige tu copia del juego (ISO o carpeta).
+3. Pulsa **INSTALAR** y después **JUGAR**.
 
-1. Instala el [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-2. Descomprime `MaxRacer7-v0.0.8.zip` en una carpeta.
-3. Copia el **EBOOT.elf descifrado** de tu disco a `game\EBOOT.elf`
-   (con RPCS3: *Utilities → Decrypt PS3 Binaries* sobre `PS3_GAME\USRDIR\EBOOT.BIN`).
-4. Ejecuta `Iniciar.bat` e indica tu ISO o la carpeta del disco:
-   `Iniciar.bat -Disco "D:\Juegos\RR7.iso"`
+**No incluye el juego.** Necesitas tu propia copia original (disco europeo
+**BCES00009**), descifrada. Guía completa: [INSTALACION.md](INSTALACION.md).
 
-## Estado (v0.0.8)
+## Estado (v0.1.0)
 
 | Área | Estado |
 |---|---|
-| Ejecución del código del juego (PPU + SPU) | OK |
-| Carga de datos y streaming desde el disco | OK |
-| Vídeos (MPEG-2 vía FFmpeg) | OK, con algún fallo ocasional |
+| Instalador, launcher y actualizaciones | OK |
 | Menús y HUD | OK |
-| Carreras en 3D | Funcionan, con fallos gráficos |
-| Velocidad | ~60 fps estables en carrera |
-| Efectos de partículas (humo, chispas, llamas del nitro) | OK |
-| Pantallas de vídeo del circuito | Se quedan congeladas |
+| Carreras en 3D | Funcionan, con algún fallo gráfico |
+| Velocidad | 60 fps estables (hasta 120 con generación de fotogramas) |
 | Audio (música, efectos, voces) | OK |
-| Opciones | Menú F1 (pantalla, vsync, anisótropo, FPS, resolución 2x/3x); F11 o Alt+Enter = pantalla completa |
-| Arranque | OK (cuelgue en el logo muy raro: cierra y vuelve a abrir) |
+| Tu propia música | OK |
+| Vídeos | OK, con algún fallo ocasional |
+| Pantallas de vídeo del circuito | Pueden quedarse congeladas |
+| Vulkan, DLSS, generación de fotogramas | En pruebas |
 
 Para grabar con OBS usa **Captura de ventana**.
 
 ## Requisitos
 
-- Windows 10/11 64 bits
+- Windows 10/11 de 64 bits y 8,4 GB libres
 - GPU con DirectX 12
-- Mando XInput recomendado (también funciona con teclado, ver `LEEME.txt`)
+- Mando XInput recomendado (también funciona con teclado, ver [INSTALACION.md](INSTALACION.md#controles))
+- Generación de fotogramas: monitor de 120 Hz o más
 
 ## Reportar fallos
 
 Abre un [issue](https://github.com/kensaiken/max-racer-7/issues) con una
-descripción, tu GPU y el archivo `log_err.txt` que se crea junto al ejecutable.
+descripción, tu GPU y el archivo `juego\informe_error.txt` (o `juego\log_err.txt`)
+de la carpeta de instalación.
 
 ## Documentos técnicos
 
-- `INFORME_FASE4A.md` — bitácora técnica completa.
+- `INFORME_FASE4A.md` — bitácora técnica de la primera puesta en marcha (noviembre).
 - `ESTADO.md` — estado y pendientes.
 - `INFORME_FASE1.md`, `PLAN_FASE2.md`, `FORMATOS.md`, `COMPILACION.md`, `DEPURACION.md`, `LEGAL.md`.
 
 ## Aviso legal
 
 Proyecto no oficial, sin afiliación con Bandai Namco ni Sony. Ni el
-repositorio ni las descargas incluyen el EBOOT original, datos, texturas,
-música, vídeos, claves ni firmware: todo eso sale de la copia del propio
+repositorio ni las descargas incluyen el ejecutable del juego, sus datos,
+texturas, música, vídeos ni firmware: todo eso sale de la copia del propio
 usuario. "Ridge Racer" es marca de Bandai Namco; "PlayStation" es marca de
 Sony Interactive Entertainment. Más detalles en [LEGAL.md](LEGAL.md).

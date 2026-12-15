@@ -2,63 +2,29 @@
 
 ## 1. Principios
 
-- Este repositorio **no contiene claves de Sony, firmware, código del juego ni
-  activos con copyright**.
+- Ni el repositorio ni las descargas contienen el ejecutable del juego, sus
+  datos, firmware de Sony ni otros activos con copyright del juego.
 - El usuario debe poseer una copia legítima de Ridge Racer 7 (BCES00009).
-- El proyecto no elude protecciones por sí mismo: trabaja sobre un ejecutable ya
-  descifrado por el usuario con su propia copia.
-- El ejecutable final no incluirá RPCS3 ni dependerá de él.
+- El port no incluye RPCS3 ni depende de él.
 
-## 2. Por qué hace falta un ELF descifrado
+## 2. El ejecutable del juego
 
-El `EBOOT.BIN` del disco es un SELF retail (`key_revision 0x0001`) con los
-segmentos cifrados. La recompilación estática necesita las instrucciones
-PowerPC y la tabla de imports, que están dentro del payload cifrado. Sin el ELF:
+El `EBOOT.BIN` del disco va cifrado y el port necesita su contenido. Hasta la
+v0.0.8 lo descifraba el usuario por su cuenta. Desde la v0.1.0 lo hace el
+instalador, en el PC del usuario y a partir de su propio `EBOOT.BIN`:
 
-- no se puede ejecutar el lifter;
-- no se pueden inventariar imports ni funciones;
-- no se puede localizar la TOC de `RR7.DAT`.
+- el instalador lleva los datos de descifrado de **ese único archivo**, no las
+  claves generales de la consola, y no sirve para otros juegos;
+- el archivo de entrada y el resultado se comprueban por su huella SHA-256;
+- el resultado se queda en el PC del usuario y no se envía a ningún sitio.
 
-No se ha intentado romper el cifrado ni se han incluido claves.
+La legalidad de descifrar una copia propia depende de cada país; es
+responsabilidad del usuario comprobarlo.
 
-## 3. Cómo obtener el ELF (copia propia)
+## 3. Para desarrollo
 
-### Opción A — RPCS3 (referencia recomendada por ps3recomp)
-
-1. Instalar RPCS3 y configurar el firmware que el usuario ya posee.
-2. Cargar el juego desde el disco propio.
-3. Activar el volcado de ejecutable en las opciones de depuración (la guía de
-   ps3recomp lo denomina “Dump Executable”).
-4. Localizar el ELF descifrado resultante.
-
-RPCS3 se usa solo como herramienta de referencia/volcado. El port final no lo
-necesita.
-
-### Opción B — Consola propia
-
-Volcar el ejecutable descifrado desde una PS3 con CFW del usuario. Requiere
-conocimientos y responsabilidad sobre la propia consola.
-
-### Opción C — Claves propias
-
-Herramientas como `scetool` pueden descifrar un SELF si el usuario aporta las
-claves de su consola. El proyecto no las incluye ni las solicita.
-
-### Colocación
-
-```
-RR7-Native/
-  game/
-    EBOOT.ELF
-```
-
-Comprobar:
-
-```powershell
-python tools\rr7_dat.py locate --elf game\EBOOT.ELF --dat "G:\PS3_GAME\USRDIR\RR7.DAT" --json game\toc.json
-```
-
-Si el archivo sigue siendo un SELF, la herramienta falla con “not an ELF file”.
+Las herramientas de análisis esperan el ELF descifrado en
+`RR7-Native/game/EBOOT.ELF`. No se distribuye.
 
 ## 4. Distribución
 
@@ -72,14 +38,19 @@ Si el archivo sigue siendo un SELF, la herramienta falla con “not an ELF file�
 
 - Distribuir `EBOOT.BIN`, `EBOOT.ELF`, `RR7.DAT`, `.nub`, `.pam`, texturas,
   modelos, música ni voces.
-- Incluir claves, firmware o código propietario de Sony/Namco.
+- Incluir firmware, código propietario de Sony/Namco o las claves generales de la consola.
 - Empaquetar los activos extraídos en el instalador.
 
 ### Instalación del usuario
 
-El instalador debe detectar la copia del usuario (ISO montada o carpeta
-`PS3_GAME`), extraer los datos a `gamedata/` y verificar el manifest. Nunca debe
-descargar activos de Internet.
+El instalador copia los datos de la ISO o carpeta del usuario y verifica que es
+la versión correcta. Nunca descarga activos del juego de Internet.
+
+### Autoría
+
+Max Racer 7 es obra de **ilesraider**. Las versiones oficiales van firmadas
+digitalmente y solo se publican en
+[github.com/kensaiken/max-racer-7](https://github.com/kensaiken/max-racer-7/releases).
 
 ## 5. Atribuciones
 
