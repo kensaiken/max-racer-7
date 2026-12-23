@@ -12,9 +12,23 @@ statically recompiling the game's executable on top of a custom C/C++ runtime
 emulator: the game code is translated to native x86-64 code and rendering goes
 through DirectX 12 (or Vulkan, experimental).
 
-> **Version v0.1.0 — alpha.**
+> **Version v0.1.1 — alpha.**
 > It installs with a few clicks and runs menus and races at a steady 60 fps,
 > but some bugs remain and it has not been verified from start to finish.
+
+## What's new in v0.1.1
+
+- **Much better frame generation:** the whole scene now moves.
+- **AMD FSR 3 on Vulkan** and **NVIDIA DLSS on DirectX 12**.
+- **Lighter FSR 3:** lower CPU use.
+- **Fixed:** dots, smudges and tears in the nitro flame, the HUD warping and the
+  FPS drops with frame generation.
+- **Fixed:** trackside video screens froze from the second lap on.
+- **Fixed:** gaps in voices and music. Your own music plays louder.
+
+Vulkan is still experimental; DirectX 12 is the default. With Vulkan and FSR 3 in
+a window, the pacing of generated frames can vary: if you notice it, try full
+screen (F11) or DirectX 12.
 
 ## What's new in v0.1.0
 
@@ -59,11 +73,11 @@ copy, signed by ilesraider", or a warning if the files were modified. The
 launcher also refuses updates without a valid signature.
 
 To check by hand, compare this with the release's `SHA256SUMS.txt`:
-`certutil -hashfile MaxRacer7_Instalador_v0.1.0.exe SHA256`
+`certutil -hashfile MaxRacer7_Instalador_v0.1.1.exe SHA256`
 
 ## Installation
 
-1. Download `MaxRacer7_Instalador_v0.1.0.exe` from
+1. Download `MaxRacer7_Instalador_v0.1.1.exe` from
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Open it and choose your copy of the game (ISO or folder).
 3. Press **INSTALL**, then **PLAY**.
@@ -71,7 +85,7 @@ To check by hand, compare this with the release's `SHA256SUMS.txt`:
 **The game is not included.** You need your own original copy (European disc
 **BCES00009**), decrypted. Full guide: [INSTALL.md](INSTALL.md).
 
-## Status (v0.1.0)
+## Status (v0.1.1)
 
 | Area | Status |
 |---|---|
@@ -82,7 +96,7 @@ To check by hand, compare this with the release's `SHA256SUMS.txt`:
 | Audio (music, effects, voices) | OK |
 | Your own music | OK |
 | Videos | OK, occasional glitches |
-| Trackside video screens | May freeze |
+| Trackside video screens | OK (fixed in v0.1.1) |
 | Vulkan, DLSS, frame generation | Experimental |
 
 To record with OBS, use **Window Capture**.

@@ -1,4 +1,4 @@
-# Instalación de Max Racer 7 (v0.1.0)
+# Instalación de Max Racer 7 (v0.1.1)
 
 🇬🇧 [English](INSTALL.md) · 🇪🇸 **Español**
 
@@ -13,7 +13,7 @@ Nada más: ya no se necesitan RPCS3, `EBOOT.elf` ni Visual C++.
 
 ## 2. Instalar
 
-1. Descarga `MaxRacer7_Instalador_v0.1.0.exe` de
+1. Descarga `MaxRacer7_Instalador_v0.1.1.exe` de
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Ábrelo. Si Windows muestra «Windows protegió su PC», pulsa *Más información →
    Ejecutar de todas formas*: el programa no lleva el certificado de pago de
@@ -41,7 +41,7 @@ Abre **Ridge Racer 7** desde el acceso directo del escritorio.
 
 ### Si vienes de la v0.0.8 o anterior
 
-Instala la v0.1.0, pulsa **Importar partidas** y elige tu carpeta antigua (la que
+Instala la v0.1.1, pulsa **Importar partidas** y elige tu carpeta antigua (la que
 tiene `MaxRacer7.exe`). Cuando compruebes tus partidas, puedes borrarla.
 
 ## 4. Tu propia música
@@ -59,8 +59,9 @@ reiniciar el juego (Avanzado > Reiniciar el juego).
 **Idioma:** Sistema > Idioma del juego: inglés, francés, alemán, italiano o
 español, con textos y voces. Por defecto usa el de Windows.
 
-La generación de fotogramas necesita DirectX 12 y el
-suavizado DLSS necesita Vulkan, así que no se pueden combinar.
+El suavizado DLSS y la generación de fotogramas AMD FSR 3 funcionan con DirectX 12
+y con Vulkan, y se pueden combinar. La generación de fotogramas NVIDIA DLSS
+necesita DirectX 12 y una RTX 40/50.
 
 ### Controles
 

@@ -12,9 +12,24 @@ hecho por recompilación estática del ejecutable con un runtime C/C++ propio
 emulador: el código del juego se traduce a código nativo x86-64 y el render
 va por DirectX 12 (o Vulkan, en pruebas).
 
-> **Versión v0.1.0 — alfa.**
+> **Versión v0.1.1 — alfa.**
 > Se instala con unos clics y va a 60 fps estables en menús y carreras, pero
 > quedan fallos y no se ha comprobado de principio a fin.
+
+## Novedades de la v0.1.1
+
+- **Generación de fotogramas mucho mejor:** ahora se mueve toda la escena.
+- **AMD FSR 3 también con Vulkan** y **NVIDIA DLSS también con DirectX 12**.
+- **FSR 3 más ligero:** usa menos procesador.
+- **Arreglado:** puntos, manchas y cortes en la llama del nitro, el marcador que
+  se deformaba y las bajadas de FPS con la generación de fotogramas.
+- **Arreglado:** las pantallas de vídeo del circuito se congelaban a partir de la
+  segunda vuelta.
+- **Arreglado:** huecos en voces y música. Tu propia música suena más alta.
+
+Vulkan sigue siendo experimental; DirectX 12 es la opción por defecto. Con Vulkan
+y FSR 3 en ventana, el ritmo de los fotogramas generados puede variar: si lo
+notas, prueba a pantalla completa (F11) o con DirectX 12.
 
 ## Novedades de la v0.1.0
 
@@ -59,11 +74,11 @@ oficial, firmada por ilesraider», o un aviso si los archivos se han modificado.
 El launcher tampoco instala actualizaciones sin una firma válida.
 
 Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
-`certutil -hashfile MaxRacer7_Instalador_v0.1.0.exe SHA256`
+`certutil -hashfile MaxRacer7_Instalador_v0.1.1.exe SHA256`
 
 ## Instalación
 
-1. Descarga `MaxRacer7_Instalador_v0.1.0.exe` de
+1. Descarga `MaxRacer7_Instalador_v0.1.1.exe` de
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Ábrelo y elige tu copia del juego (ISO o carpeta).
 3. Pulsa **INSTALAR** y después **JUGAR**.
@@ -71,7 +86,7 @@ Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
 **No incluye el juego.** Necesitas tu propia copia original (disco europeo
 **BCES00009**), descifrada. Guía completa: [INSTALACION.md](INSTALACION.md).
 
-## Estado (v0.1.0)
+## Estado (v0.1.1)
 
 | Área | Estado |
 |---|---|
@@ -82,7 +97,7 @@ Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
 | Audio (música, efectos, voces) | OK |
 | Tu propia música | OK |
 | Vídeos | OK, con algún fallo ocasional |
-| Pantallas de vídeo del circuito | Pueden quedarse congeladas |
+| Pantallas de vídeo del circuito | OK (arregladas en la v0.1.1) |
 | Vulkan, DLSS, generación de fotogramas | En pruebas |
 
 Para grabar con OBS usa **Captura de ventana**.

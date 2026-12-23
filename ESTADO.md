@@ -1,4 +1,4 @@
-# Estado del proyecto (v0.1.0, 15/12/2026)
+# Estado del proyecto (v0.1.1, 23/12/2026)
 
 | Área | Estado |
 |---|---|
@@ -16,9 +16,10 @@
 
 ## Pendiente
 
-- Pantallas de vídeo del circuito: pueden quedarse congeladas.
+- Vulkan con FSR 3 en ventana: ritmo variable de los fotogramas generados.
+- Llama del nitro: algún fotograma generado suelto puede salir cortado.
 - Comprobar el juego de principio a fin.
-- HUD separado de la generación de fotogramas.
+- Comprobar el resto de circuitos con generación de fotogramas y otras tarjetas gráficas.
 - Menú F1 en francés, alemán e italiano (ahora: español e inglés).
 
 Las notas de cada versión están en
