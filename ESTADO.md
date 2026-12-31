@@ -1,4 +1,4 @@
-# Estado del proyecto (v0.1.3, 31/12/2026)
+# Estado del proyecto (v0.1.4, 31/12/2026)
 
 | Área | Estado |
 |---|---|

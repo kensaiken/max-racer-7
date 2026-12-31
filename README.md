@@ -12,9 +12,17 @@ statically recompiling the game's executable on top of a custom C/C++ runtime
 emulator: the game code is translated to native x86-64 code and rendering goes
 through DirectX 12 (or Vulkan).
 
-> **Version v0.1.3 — alpha.**
+> **Version v0.1.4 — alpha.**
 > It installs with a few clicks and runs menus and races at a steady 60 fps,
 > but some bugs remain and it has not been verified from start to finish.
+
+## What's new in v0.1.4
+
+- **Fixed:** with frame generation on, dark patches and broken pieces of scenery
+  could show for a split second.
+- **Lower video memory use** on the heaviest tracks.
+- **Displays that are not 16:9:** the title bar no longer shows over the black
+  bars in full screen.
 
 ## What's new in v0.1.3
 
@@ -86,11 +94,11 @@ copy, signed by ilesraider", or a warning if the files were modified. The
 launcher also refuses updates without a valid signature.
 
 To check by hand, compare this with the release's `SHA256SUMS.txt`:
-`certutil -hashfile MaxRacer7_Instalador_v0.1.3.exe SHA256`
+`certutil -hashfile MaxRacer7_Instalador_v0.1.4.exe SHA256`
 
 ## Installation
 
-1. Download `MaxRacer7_Instalador_v0.1.3.exe` from
+1. Download `MaxRacer7_Instalador_v0.1.4.exe` from
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Open it and choose your copy of the game (ISO or folder).
 3. Press **INSTALL**, then **PLAY**.
@@ -98,7 +106,7 @@ To check by hand, compare this with the release's `SHA256SUMS.txt`:
 **The game is not included.** You need your own original copy (European disc
 **BCES00009**), decrypted. Full guide: [INSTALL.md](INSTALL.md).
 
-## Status (v0.1.3)
+## Status (v0.1.4)
 
 | Area | Status |
 |---|---|
