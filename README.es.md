@@ -10,11 +10,22 @@ Port nativo a PC (Windows) del juego de carreras de PS3 **Ridge Racer 7**,
 hecho por recompilación estática del ejecutable con un runtime C/C++ propio
 (basado en [ps3recomp](https://github.com/sp00nznet/ps3recomp)). No es un
 emulador: el código del juego se traduce a código nativo x86-64 y el render
-va por DirectX 12 (o Vulkan, en pruebas).
+va por DirectX 12 (o Vulkan).
 
-> **Versión v0.1.2 — alfa.**
+> **Versión v0.1.3 — alfa.**
 > Se instala con unos clics y va a 60 fps estables en menús y carreras, pero
 > quedan fallos y no se ha comprobado de principio a fin.
+
+## Novedades de la v0.1.3
+
+- **NVIDIA DLSS con modos:** DLAA (máxima calidad), Calidad, Equilibrado y
+  Rendimiento, en F1 > Avanzado, con DirectX 12 y con Vulkan.
+- **Arreglado:** la memoria de la tarjeta gráfica crecía con cada carrera.
+- **AMD FSR 3 con Vulkan en ventana:** ritmo mucho más regular en pantallas de
+  120 Hz.
+
+Vulkan está comprobado en NVIDIA. En AMD e Intel sigue en pruebas. DirectX 12 es
+la opción por defecto.
 
 ## Novedades de la v0.1.2
 
@@ -34,10 +45,6 @@ va por DirectX 12 (o Vulkan, en pruebas).
 - **Arreglado:** las pantallas de vídeo del circuito se congelaban a partir de la
   segunda vuelta.
 - **Arreglado:** huecos en voces y música. Tu propia música suena más alta.
-
-Vulkan sigue siendo experimental; DirectX 12 es la opción por defecto. Con Vulkan
-y FSR 3 en ventana, el ritmo de los fotogramas generados puede variar: si lo
-notas, prueba a pantalla completa (F11) o con DirectX 12.
 
 ## Novedades de la v0.1.0
 
@@ -82,11 +89,11 @@ oficial, firmada por ilesraider», o un aviso si los archivos se han modificado.
 El launcher tampoco instala actualizaciones sin una firma válida.
 
 Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
-`certutil -hashfile MaxRacer7_Instalador_v0.1.2.exe SHA256`
+`certutil -hashfile MaxRacer7_Instalador_v0.1.3.exe SHA256`
 
 ## Instalación
 
-1. Descarga `MaxRacer7_Instalador_v0.1.2.exe` de
+1. Descarga `MaxRacer7_Instalador_v0.1.3.exe` de
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Ábrelo y elige tu copia del juego (ISO o carpeta).
 3. Pulsa **INSTALAR** y después **JUGAR**.
@@ -94,7 +101,7 @@ Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
 **No incluye el juego.** Necesitas tu propia copia original (disco europeo
 **BCES00009**), descifrada. Guía completa: [INSTALACION.md](INSTALACION.md).
 
-## Estado (v0.1.2)
+## Estado (v0.1.3)
 
 | Área | Estado |
 |---|---|
@@ -106,7 +113,9 @@ Para comprobarlo a mano, compara esto con el `SHA256SUMS.txt` de la versión:
 | Tu propia música | OK |
 | Vídeos | OK, con algún fallo ocasional |
 | Pantallas de vídeo del circuito | OK (arregladas en la v0.1.1) |
-| Vulkan, DLSS, generación de fotogramas | En pruebas |
+| NVIDIA DLSS (DLAA, Calidad, Equilibrado, Rendimiento) | OK |
+| Generación de fotogramas | OK, con algún fotograma suelto imperfecto |
+| Vulkan | OK en NVIDIA; en pruebas en AMD e Intel |
 
 Para grabar con OBS usa **Captura de ventana**.
 

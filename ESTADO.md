@@ -1,4 +1,4 @@
-# Estado del proyecto (v0.1.2, 31/12/2026)
+# Estado del proyecto (v0.1.3, 31/12/2026)
 
 | Área | Estado |
 |---|---|
@@ -12,14 +12,15 @@
 | Idiomas (EN, FR, DE, IT, ES) | OK, textos y voces; selector en F1 |
 | Instalador, launcher, firma y actualizaciones | OK |
 | DirectX 12 | Motor gráfico principal |
-| Vulkan, DLSS, generación de fotogramas | En pruebas |
+| NVIDIA DLSS (DLAA, Calidad, Equilibrado, Rendimiento) | OK |
+| Generación de fotogramas | OK, con algún fotograma suelto imperfecto |
+| Vulkan | OK en NVIDIA; en pruebas en AMD e Intel |
 
 ## Pendiente
 
-- Vulkan con FSR 3 en ventana: ritmo variable de los fotogramas generados.
 - Llama del nitro: algún fotograma generado suelto puede salir cortado.
 - Comprobar el juego de principio a fin.
-- Comprobar el resto de circuitos con generación de fotogramas y otras tarjetas gráficas.
+- Comprobar la generación de fotogramas en otras tarjetas gráficas.
 - Vulkan: comprobarlo en tarjetas AMD e Intel.
 
 Las notas de cada versión están en

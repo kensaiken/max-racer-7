@@ -10,11 +10,21 @@ A native PC (Windows) port of the PS3 racing game **Ridge Racer 7**, built by
 statically recompiling the game's executable on top of a custom C/C++ runtime
 (based on [ps3recomp](https://github.com/sp00nznet/ps3recomp)). It is not an
 emulator: the game code is translated to native x86-64 code and rendering goes
-through DirectX 12 (or Vulkan, experimental).
+through DirectX 12 (or Vulkan).
 
-> **Version v0.1.2 — alpha.**
+> **Version v0.1.3 — alpha.**
 > It installs with a few clicks and runs menus and races at a steady 60 fps,
 > but some bugs remain and it has not been verified from start to finish.
+
+## What's new in v0.1.3
+
+- **NVIDIA DLSS modes:** DLAA (best quality), Quality, Balanced and Performance,
+  in F1 > Advanced, on DirectX 12 and Vulkan.
+- **Fixed:** video memory grew with every race.
+- **AMD FSR 3 on Vulkan in a window:** much steadier pacing on 120 Hz displays.
+
+Vulkan has been checked on NVIDIA. On AMD and Intel it is still experimental.
+DirectX 12 is the default.
 
 ## What's new in v0.1.2
 
@@ -32,10 +42,6 @@ through DirectX 12 (or Vulkan, experimental).
   FPS drops with frame generation.
 - **Fixed:** trackside video screens froze from the second lap on.
 - **Fixed:** gaps in voices and music. Your own music plays louder.
-
-Vulkan is still experimental; DirectX 12 is the default. With Vulkan and FSR 3 in
-a window, the pacing of generated frames can vary: if you notice it, try full
-screen (F11) or DirectX 12.
 
 ## What's new in v0.1.0
 
@@ -80,11 +86,11 @@ copy, signed by ilesraider", or a warning if the files were modified. The
 launcher also refuses updates without a valid signature.
 
 To check by hand, compare this with the release's `SHA256SUMS.txt`:
-`certutil -hashfile MaxRacer7_Instalador_v0.1.2.exe SHA256`
+`certutil -hashfile MaxRacer7_Instalador_v0.1.3.exe SHA256`
 
 ## Installation
 
-1. Download `MaxRacer7_Instalador_v0.1.2.exe` from
+1. Download `MaxRacer7_Instalador_v0.1.3.exe` from
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Open it and choose your copy of the game (ISO or folder).
 3. Press **INSTALL**, then **PLAY**.
@@ -92,7 +98,7 @@ To check by hand, compare this with the release's `SHA256SUMS.txt`:
 **The game is not included.** You need your own original copy (European disc
 **BCES00009**), decrypted. Full guide: [INSTALL.md](INSTALL.md).
 
-## Status (v0.1.2)
+## Status (v0.1.3)
 
 | Area | Status |
 |---|---|
@@ -104,7 +110,9 @@ To check by hand, compare this with the release's `SHA256SUMS.txt`:
 | Your own music | OK |
 | Videos | OK, occasional glitches |
 | Trackside video screens | OK (fixed in v0.1.1) |
-| Vulkan, DLSS, frame generation | Experimental |
+| NVIDIA DLSS (DLAA, Quality, Balanced, Performance) | OK |
+| Frame generation | OK, with an occasional imperfect frame |
+| Vulkan | OK on NVIDIA; experimental on AMD and Intel |
 
 To record with OBS, use **Window Capture**.
 
