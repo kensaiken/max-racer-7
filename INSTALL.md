@@ -1,4 +1,4 @@
-# Installing Max Racer 7 (v0.1.1)
+# Installing Max Racer 7 (v0.1.2)
 
 🇬🇧 **English** · 🇪🇸 [Español](INSTALACION.md)
 
@@ -13,7 +13,7 @@ Nothing else: RPCS3, `EBOOT.elf` and Visual C++ are no longer needed.
 
 ## 2. Install
 
-1. Download `MaxRacer7_Instalador_v0.1.1.exe` from
+1. Download `MaxRacer7_Instalador_v0.1.2.exe` from
    [Releases](https://github.com/kensaiken/max-racer-7/releases).
 2. Open it. If Windows shows "Windows protected your PC", press *More info →
    Run anyway*: the program has no paid Microsoft certificate. Check that the
@@ -40,7 +40,7 @@ Open **Ridge Racer 7** from the desktop shortcut.
 
 ### Coming from v0.0.8 or older
 
-Install v0.1.1, press **Import saves** and choose your old folder (the one with
+Install v0.1.2, press **Import saves** and choose your old folder (the one with
 `MaxRacer7.exe`). Once you have checked your saves, you can delete it.
 
 ## 4. Your own music

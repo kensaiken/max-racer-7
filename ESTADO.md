@@ -1,4 +1,4 @@
-# Estado del proyecto (v0.1.1, 23/12/2026)
+# Estado del proyecto (v0.1.2, 31/12/2026)
 
 | Área | Estado |
 |---|---|
@@ -20,7 +20,7 @@
 - Llama del nitro: algún fotograma generado suelto puede salir cortado.
 - Comprobar el juego de principio a fin.
 - Comprobar el resto de circuitos con generación de fotogramas y otras tarjetas gráficas.
-- Menú F1 en francés, alemán e italiano (ahora: español e inglés).
+- Vulkan: comprobarlo en tarjetas AMD e Intel.
 
 Las notas de cada versión están en
 [Releases](https://github.com/kensaiken/max-racer-7/releases).
